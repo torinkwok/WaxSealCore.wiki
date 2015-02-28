@@ -13,3 +13,14 @@ WSCKeychain* loginKeychain = [ WSCKeychain login ];
 ```objective-c
 WSCKeychain* systemKeychain = [ WSCKeychain system ];
 ```
+
+## Create an empty keychain with passphrase
+
+```objective-c
+NSError* error = nil;
+WSCKeychain* emptyKeychain = [ [ WSCKeychainManager defaultManager ]
+    createKeychainWithURL: [ [ NSBundle mainBundle ] URLForResource: @"emptyKeychain" withExtension: @"keychain" ]
+               passphrase: @"waxsealcore"
+           becomesDefault: YES
+                    error: &error ];
+```
