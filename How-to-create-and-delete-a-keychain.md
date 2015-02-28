@@ -14,7 +14,9 @@ WSCKeychain* loginKeychain = [ WSCKeychain login ];
 WSCKeychain* systemKeychain = [ WSCKeychain system ];
 ```
 
-### Create an empty keychain with passphrase
+### Create an empty keychain
+
+#### With Passphrase
 
 ```objective-c
 NSError* error = nil;
@@ -25,13 +27,32 @@ WSCKeychain* emptyKeychain = [ [ WSCKeychainManager defaultManager ]
                passphrase: @"waxsealcore"
            becomesDefault: NO
                     error: &error ];
+```
 
+#### With User Interaction
+
+```objective-c
+NSError* error = nil;
+
+// Create an empty keychain
+WSCKeychain* emptyKeychain = [ [ WSCKeychainManager defaultManager ]
+    createKeychainWhosePassphraseWillBeObtainedFromUserWithURL: [ [ [ NSBundle mainBundle ] bundleURL ] URLByAppendingPathComponent: @"EmptyKeychainForWiki.keychain" ]
+                                                becomesDefault: NO
+                                                         error: &error ];
+```
+
+Now we can see this keychain in the Keychains list of Keychain Access utilities:
+```objective-c
 // If creation is success
 if ( !error )
     // Add the new keychain to current default search list,
     // that means we can see this keychain in the Keychains list of Keychain Access utilities
     [ [ WSCKeychainManager defaultManager ] addKeychainToDefaultSearchList: emptyKeychain error: &error ];
+```
 
+![EmptyKeychainForWiki](http://i.imgbox.com/AVB96Jke.png)
+
+```objective-c
 // If the keychain is still valid
 if ( emptyKeychain.isValid )
     // Delete it permanently
