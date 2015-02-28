@@ -41,6 +41,10 @@ WSCKeychain* emptyKeychain = [ [ WSCKeychainManager defaultManager ]
                                                          error: &error ];
 ```
 
+This method will display a passphrase dialog to user like following screenshot.
+
+![asked-for-passphrase](http://i.imgbox.com/3l1TNvp4.png)
+
 ======
 
 Now we can see this keychain in the Keychains list of Keychain Access utilities:
