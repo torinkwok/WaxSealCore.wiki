@@ -19,16 +19,22 @@ WSCKeychain* systemKeychain = [ WSCKeychain system ];
 ```objective-c
 NSError* error = nil;
 
+// Create an empty keychain
 WSCKeychain* emptyKeychain = [ [ WSCKeychainManager defaultManager ]
     createKeychainWithURL: [ [ [ NSBundle mainBundle ] bundleURL ] URLByAppendingPathComponent: @"EmptyKeychainForWiki.keychain" ]
                passphrase: @"waxsealcore"
            becomesDefault: NO
                     error: &error ];
 
+// If creation is success
 if ( !error )
+    // Add the new keychain to current default search list,
+    // that means we can see this keychain in the Keychains list of Keychain Access utilities
     [ [ WSCKeychainManager defaultManager ] addKeychainToDefaultSearchList: emptyKeychain error: &error ];
 
+// If the keychain is still valid
 if ( emptyKeychain.isValid )
+    // Delete it permanently
     [ [ WSCKeychainManager defaultManager ] deleteKeychain: emptyKeychain error: &error ];
 NSAssert( !error, error.description );
 ```
