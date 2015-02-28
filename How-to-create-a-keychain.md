@@ -18,8 +18,9 @@ WSCKeychain* systemKeychain = [ WSCKeychain system ];
 
 ```objective-c
 NSError* error = nil;
+
 WSCKeychain* emptyKeychain = [ [ WSCKeychainManager defaultManager ]
-    createKeychainWithURL: [ [ NSBundle mainBundle ] URLForResource: @"emptyKeychain" withExtension: @"keychain" ]
+    createKeychainWithURL: [ [ [ NSBundle mainBundle ] bundleURL ] URLByAppendingPathComponent: @"Keychain for Wiki.keychain" ]
                passphrase: @"waxsealcore"
            becomesDefault: YES
                     error: &error ];
