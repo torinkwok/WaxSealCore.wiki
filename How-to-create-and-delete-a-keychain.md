@@ -14,7 +14,7 @@ WSCKeychain* loginKeychain = [ WSCKeychain login ];
 WSCKeychain* systemKeychain = [ WSCKeychain system ];
 ```
 
-### Create an empty keychain
+### Create an Empty Keychain
 
 #### With Passphrase
 
@@ -51,6 +51,8 @@ if ( !error )
 ```
 
 ![EmptyKeychainForWiki](http://i.imgbox.com/AVB96Jke.png)
+
+### Delete this Keychain
 
 ```objective-c
 // If the keychain is still valid
